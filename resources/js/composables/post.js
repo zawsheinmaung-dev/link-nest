@@ -1,0 +1,51 @@
+import { ref } from "vue";
+import PostService from "../Services/PostService";
+
+export default function usePosts(posts) {
+    const postList = ref([...posts]);
+
+    async function storePost(post) {
+        const formData = new FormData();
+        Object.entries(post.data()).forEach(([key, value]) => {
+            formData.append(key, value);
+        });
+        const res = await PostService.store(formData);
+        if (res.data.success) {
+            postList.value.unshift(res.data.post);
+        }
+    }
+
+    async function updatePost(id,post) {
+        const formData = new FormData();
+        Object.entries(post.data()).forEach(([key, value]) => {
+            formData.append(key, value);
+        });
+        
+        const res=await PostService.update(id,formData)
+        if(res.data.success)
+        {
+            const postIndex=postList.value.findIndex(pos=>pos.id ===id)
+            if(postIndex !== -1)
+            {
+                postList.value[postIndex]=res.data.post
+            }
+        }
+    }
+
+    async function deletePost(id) {
+        console.log(id);
+        
+        const res=await PostService.delete(id)
+        if(res.data.success)
+        {
+            postList.value=postList.value.filter(pos=>pos.id !== id)
+        }
+    }
+
+    return {
+        postList,
+        storePost,
+        updatePost,
+        deletePost
+    };
+}
