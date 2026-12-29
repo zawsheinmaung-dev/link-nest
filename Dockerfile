@@ -23,28 +23,16 @@ WORKDIR /var/www
 
 # PHP dependencies
 RUN apt-get update && apt-get install -y \
-    libpng-dev \
-    zlib1g-dev \
-    libxml2-dev \
+    libicu-dev \
     libzip-dev \
-    libonig-dev \
-    libpq-dev \
-    zip \
-    unzip \
-    curl \
-    git \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
     && docker-php-ext-configure gd \
-    && docker-php-ext-install \
-        pdo_mysql \
-        pdo_pgsql \
-        zip \
-        exif \
-        pcntl \
-        bcmath \
-        gd \
-        fileinfo \
-        xml \
-        opcache \
+        --with-freetype \
+        --with-jpeg \
+    && docker-php-ext-install pdo_mysql zip \
+    && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
 
