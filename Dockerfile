@@ -35,7 +35,7 @@ RUN apt-get update && apt-get install -y \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
-
+COPY certs/isrgrootx1.pem /etc/ssl/certs/isrgrootx1.pem
 # Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
