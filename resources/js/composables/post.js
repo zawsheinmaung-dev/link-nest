@@ -66,10 +66,9 @@ export default function usePosts(posts) {
     
     async function loadMore(url) {
         const res=await PostService.loadMore(url)
-        if(res.data)
+        if(res.data.data.length >0)
         {
-            console.log(res);
-            
+            postList.value.push(...res.data.data)            
         }
         return res
     }
