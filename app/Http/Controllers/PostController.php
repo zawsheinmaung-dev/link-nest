@@ -22,6 +22,10 @@ class PostController extends Controller
         }])->withExists(['likes as is_Like' => function ($qu) {
             $qu->where('user_id', Auth::id());
         }])->withCount(['likes', 'comments'])->latest()->paginate(10);
+        if(request()->ajax())
+            {
+                return response()->json($posts);
+            }
         return Inertia::render('Post/Index', ['user' => $user->load('profile'), 'posts' => $posts]);
     }
 

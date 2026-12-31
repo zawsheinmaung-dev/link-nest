@@ -52,8 +52,6 @@ async function unlikePost(postId) {
 }
 
 async function loadMorePosts() {
-    console.log('next page url',nextPageUrl.value);
-    
     if (!nextPageUrl.value || loading.value) return;
     loading.value = true;
     try {

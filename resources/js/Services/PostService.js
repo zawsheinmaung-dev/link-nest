@@ -22,7 +22,12 @@ const PostService={
     },
     loadMore(url)
     {
-        return axios.get(url)
+        return axios.get(url,{
+            headers:{
+                 "X-Requested-With": "XMLHttpRequest",
+                Accept:"application/json"
+            }
+        })
     }
 }
 
