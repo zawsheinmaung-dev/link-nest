@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Profile;
 use App\Helpers\CloudinaryHelpers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Profile\ProfileRequest;
-use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;

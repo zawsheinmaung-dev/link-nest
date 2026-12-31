@@ -7,7 +7,7 @@ use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\Profile\EducationController;
 use App\Http\Controllers\Profile\ExperienceController;
-use App\Http\Controllers\profile\ProfileController;
+use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Profile\ProjectController;
 use App\Http\Controllers\Profile\SkillController;
 use Illuminate\Support\Facades\Route;
