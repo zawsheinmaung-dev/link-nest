@@ -1,9 +1,7 @@
 <script setup>
-import { router } from "@inertiajs/vue3";
 import Mainlayout from "../Layouts/Mainlayout.vue";
 import Postscard from "./Components/Postscard.vue";
-import { ref } from "vue";
-import axios from "axios";
+import { onMounted, onUnmounted, ref } from "vue";
 import Modal from "../Components/Modal/Modal.vue";
 import PostForm from "./Components/PostForm.vue";
 import usePosts from "../../composables/post.js";
@@ -22,6 +20,8 @@ const postState = usePosts(props.posts.data);
 const postsList = postState.postList;
 const showPostForm = ref(false);
 const editPost = ref(null);
+const nextPageUrl = ref(props.posts.next_page_url);
+const loading = ref(false);
 
 async function savePost(value) {
     await postState.storePost(value);
@@ -44,14 +44,41 @@ async function deletePost(postId) {
 }
 
 async function likePost(postId) {
-    await postState.likePost(postId)
+    await postState.likePost(postId);
 }
 
 async function unlikePost(postId) {
-    await postState.unlikePost(postId)
+    await postState.unlikePost(postId);
 }
 
+async function loadMorePosts() {
+    if (!nextPageUrl.value || loading.value) return;
+    loading.value = true;
+    try {
+        const res = await postState.loadMore(nextPageUrl.value);
+        nextPageUrl.value = res.data.next_page_url;
+    } catch (error) {
+        console.log(error);
+    } finally {
+        loading.value = false;
+    }
+}
 
+function handleScole() {
+    const scolePosition = window.innerHeight + window.scrollY;
+    const pageHight = document.documentElement.scrollHeight;
+    if (scolePosition >= pageHight - 200) {
+        loadMorePosts();
+    }
+}
+
+onMounted(() => {
+    window.addEventListener("scroll", handleScole);
+});
+
+onUnmounted(() => {
+    window.removeEventListener("scroll", handleScole);
+});
 
 function increaseCommentCount(postId) {
     const post = postsList.value.find((pos) => pos.id === postId);
@@ -96,6 +123,12 @@ function increaseCommentCount(postId) {
                 @comment-created="increaseCommentCount"
                 @delete-post="deletePost"
             />
+        </div>
+        <div v-if="loading" class="text-center py-4">
+            loading more posts
+        </div>
+        <div v-if="!nextPageUrl && postsList.length" class="text-center py-4 text-gray-500">
+            no more posts
         </div>
     </div>
 </template>

@@ -33,8 +33,6 @@ export default function usePosts(posts) {
     }
 
     async function deletePost(id) {
-        console.log(id);
-        
         const res=await PostService.delete(id)
         if(res.data.success)
         {
@@ -65,6 +63,16 @@ export default function usePosts(posts) {
             }
         }
     }
+    
+    async function loadMore(url) {
+        const res=await PostService.loadMore(url)
+        if(res.data)
+        {
+            console.log(res);
+            
+        }
+        return res
+    }
 
     return {
         postList,
@@ -72,6 +80,7 @@ export default function usePosts(posts) {
         updatePost,
         deletePost,
         likePost,
-        unlikePost
+        unlikePost,
+        loadMore
     };
 }

@@ -20,6 +20,10 @@ const PostService={
     {
         return axios.delete(`post/${postId}/unlike`)
     },
+    loadMore(url)
+    {
+        return axios.get(url)
+    }
 }
 
 export default PostService

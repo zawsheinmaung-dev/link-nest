@@ -29,7 +29,6 @@ const emit = defineEmits([
     "deletePost",
 ]);
 const showComment = ref(false);
-const postDelete=ref(null)
 
 const { owner } = isOwner();
 
