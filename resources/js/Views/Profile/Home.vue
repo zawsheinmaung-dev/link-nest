@@ -14,6 +14,7 @@ defineOptions({
 
 const props = defineProps({
     user: Object,
+    isOwner:Boolean
 });
 const profile = computed(() => props.user.profile);
 const showHomeForm = ref(false);
@@ -48,10 +49,10 @@ Object.entries(value.data()).forEach(([key,value])=>{
             <div class="min-w-0">
                 <h3 class="text-xl font-bold">About</h3>
                 <p class="text-xs">
-                    {{ profile?.bio ?? "Not showing about u?" }}
+                    {{ profile?.bio || "Not showing about u?" }}
                 </p>
             </div>
-            <button class="cursor-pointer rounded-xl px-2 py-1.5 hover:bg-[#EDE9FE]" @click="showHomeForm = true">
+            <button class="cursor-pointer rounded-xl px-2 py-1.5 hover:bg-[#EDE9FE]" @click="showHomeForm = true" v-if="isOwner">
                 <Edit :size="20" :scale="2" class="shrink-0 inline me-1" />
                 <span class="hidden md:inline">Edit</span>
             </button>

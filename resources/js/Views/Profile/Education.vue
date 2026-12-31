@@ -15,6 +15,7 @@ defineOptions({
 const props = defineProps({
     user: Object,
     level: Object,
+    isOwner:Boolean
 });
 
 const educations = ref([...props.user.profile.educations]);
@@ -84,7 +85,7 @@ function editEducation(education) {
         <div>
             <div class="flex justify-between items-center">
                 <h3 class="text-xl font-bold">Education</h3>
-                <button class="cursor-pointer" @click="addEducation">
+                <button class="cursor-pointer" @click="addEducation" v-if="isOwner">
                     <div>
                         <Pen :size="20" class="shrink-0 inline me-1" />
                         <span class="hidden md:inline">Add</span>

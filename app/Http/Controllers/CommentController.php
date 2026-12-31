@@ -14,7 +14,7 @@ class CommentController extends Controller
         $valComment = $request->validate(['comment' => ['required', 'string', 'max:255']]);
         $valComment['user_id'] = Auth::id();
         $comment = $post->comments()->create($valComment);
-        return response()->json(['success' => true, 'comment' => $comment->load('user')]);
+        return response()->json(['success' => true, 'comment' => $comment->load('user','replies')]);
     }
 
     public function commentReply(Comment $comment, Request $request)
@@ -24,14 +24,14 @@ class CommentController extends Controller
         $valComment['post_id'] = $comment->post_id;
         $reply = $comment->replies()->create($valComment);
 
-        return response()->json(['success' => true, 'reply' => $reply->load('user')]);
+        return response()->json(['success' => true, 'reply' => $reply->load('user','replies')]);
     }
 
     public function commentUpdate(Comment $comment, Request $request)
     {
         $valComment = $request->validate(['comment' => ['required', 'string', 'max:255']]);
         $comment->update($valComment);
-        return response()->json(['success' => true, 'comment' => $comment->load('user')]);
+        return response()->json(['success' => true, 'comment' => $comment->load('user','replies')]);
     }
 
     public function commentLike(Comment $comment)

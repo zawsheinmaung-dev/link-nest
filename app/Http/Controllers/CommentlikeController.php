@@ -10,7 +10,7 @@ class CommentlikeController extends Controller
 {
     public function commentLike(Comment $comment)
     {
-        $comment->commentlike()->create(['user_id'=>Auth::id()]);
+        $comment->commentlike()->firstOrCreate(['user_id'=>Auth::id()]);
         return response()->json(['success'=>true]);
     }
     

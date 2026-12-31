@@ -25,9 +25,9 @@ Route::middleware('auth')->group(function () {
         return Inertia::render('About/Index');
     });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('profiles', [ProfileController::class,'index']);
-    Route::put('profiles', [ProfileController::class,'update']);
-    Route::resource('skills', SkillController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('profiles', ProfileController::class);
+    // Route::put('profiles', [ProfileController::class,'update']);
+    Route::resource('skills', SkillController::class)->only(['index', 'store', 'destroy','show']);
     Route::resource('experiences',ExperienceController::class);
     Route::resource('educations',EducationController::class);
     Route::resource('projects',ProjectController::class);
@@ -35,8 +35,9 @@ Route::middleware('auth')->group(function () {
     Route::post('post/{post}/like',[LikeController::class,'like']);
     Route::delete('post/{post}/unlike',[LikeController::class,'unlike']);
     Route::post('post/{post}/comment',[CommentController::class,'comment']);
-    Route::post('post/{comment}/comment-reply',[CommentController::class,'commentReply']);
+    Route::post('comment/{comment}/comment-reply',[CommentController::class,'commentReply']);
     Route::post('post/{comment}/update',[CommentController::class,'commentUpdate']);
     Route::delete('comment/{comment}/delete',[CommentController::class,'commentDelete']);
+    Route::post('comment/{comment}/like',[CommentlikeController::class,'commentLike']);
     Route::delete('comment/{comment}/unlike',[CommentlikeController::class,'unlikeComment']);
 });

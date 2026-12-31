@@ -1,7 +1,7 @@
 <script setup>
 import Index from "./Index.vue";
 import Mainlayout from "../Layouts/Mainlayout.vue";
-import { ArrowDownToDot, Edit, PlusIcon } from "lucide-vue-next";
+import { ArrowDownToDot,  PlusIcon } from "lucide-vue-next";
 import { computed, ref } from "vue";
 import Skillform from "./Components/Skillform.vue";
 import axios from "axios";
@@ -15,6 +15,7 @@ defineOptions({
 
 const props = defineProps({
     user: Object,
+    isOwner:Boolean
 });
 const skills = ref([...props.user.profile.skills]);
 const showSkillForm = ref(false);
@@ -46,7 +47,7 @@ async function removeSkill(value) {
                 </div>
             </div>
             <button class="cursor-pointer" @click="showSkillForm = true">
-                <div v-if="!skills">
+                <div v-if="isOwner">
                     <PlusIcon
                         :size="20"
                         :scale="2"
@@ -54,10 +55,7 @@ async function removeSkill(value) {
                     />
                     <span class="hidden md:inline">Add</span>
                 </div>
-                <div v-else>
-                    <Edit :size="20" :scale="2" class="shrink-0 inline me-1" />
-                    <span class="hidden md:inline">Edit</span>
-                </div>
+                
             </button>
         </div>
         <Modal :show="showSkillForm" @close="showSkillForm=false">

@@ -15,6 +15,7 @@ defineOptions({
 const props = defineProps({
     user: Object,
     status: Array,
+    isOwner:Boolean
 });
 
 const showProjectForm = ref(false);
@@ -81,7 +82,7 @@ async function deleteProject(id) {
         <div>
             <div class="flex justify-between items-center">
                 <h3 class="text-xl font-bold">Project</h3>
-                <button class="cursor-pointer" @click.prevent="addProject">
+                <button class="cursor-pointer" @click.prevent="addProject"  v-if="isOwner">
                     <div>
                         <Pen :size="20" class="shrink-0 inline me-1" />
                         <span class="hidden md:inline">Add</span>

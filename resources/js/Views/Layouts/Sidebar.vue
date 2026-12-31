@@ -60,7 +60,7 @@ function logout() {
                 <span>Posts</span>
             </Link>
            
-            <Link href="/experiences">
+            <Link href="/profiles">
                 <User class="inline shrink-0" :size="20" />
                 <span>Profile</span>
             </Link>

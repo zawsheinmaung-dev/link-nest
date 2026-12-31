@@ -14,6 +14,7 @@ defineOptions({
 
 const props = defineProps({
     user: Object,
+    isOwner:Boolean
 });
 
 const expleriences = ref([...props.user.profile.experiences] ??[]);
@@ -74,7 +75,7 @@ function editExp(exp) {
     <div class="px-10 py-5">
         <div class="flex justify-between items-center">
             <h3 class="text-xl font-bold">Experiences</h3>
-            <button class="cursor-pointer" @click="addExp">
+            <button class="cursor-pointer" @click="addExp" v-if="isOwner">
                 <div>
                     <Pen :size="20" class="shrink-0 inline me-1" />
                     <span class="hidden md:inline">Add</span>

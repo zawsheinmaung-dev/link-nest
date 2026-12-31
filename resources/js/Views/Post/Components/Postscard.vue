@@ -12,6 +12,7 @@ import {
 } from "lucide-vue-next";
 import { ref, watch } from "vue";
 import { isOwner } from "../../../composables/ownerCheck";
+import CommentCard from "./Comment/CommentCard.vue";
 
 defineOptions({
     name: "PostsCard",
@@ -24,21 +25,11 @@ const props = defineProps({
 const emit = defineEmits([
     "like",
     "unlike",
-    "storeComment",
-    "updateComment",
-    "deleteComment",
-    "replyComment",
-    "likeComment",
-    "unLikeComment",
     "editPost",
-    "deletePost"
+    "deletePost",
 ]);
 const showComment = ref(false);
-const commentText = ref("");
 const postDelete=ref(null)
-const selectComment = ref(null);
-const editComment = ref(null);
-const deleteComment = ref(null);
 
 const { owner } = isOwner();
 
@@ -55,59 +46,13 @@ function editPost(post)
     emit('editPost',post);
 }
 
-function commentPost() {
-    showComment.value = !showComment.value;
-}
 
 function deletePost(post)
 {
-    postDelete.value=post
-    emit('deletePost',postDelete.value.id)
+    emit('deletePost',post.id)
 }
 
-function saveComment(post) {
-    if (editComment.value) {
-        emit("updateComment", {
-            commentId: editComment.value.id,
-            comment: commentText.value,
-            postId: post.id,
-        });
-    } else if (selectComment.value) {
-        emit("replyComment", {
-            commentId: selectComment.value.id,
-            comment: commentText.value,
-            postId: post.id,
-        });
-    } else {
-        emit("storeComment", { postId: post.id, comment: commentText.value });
-    }
-}
 
-function commentLike(comment) {
-    if (comment.is_like) {
-        emit("unLikeComment", { postId: props.post.id, commentId: comment.id });
-    } else {
-        emit("likeComment", { postId: props.post.id, commentId: comment.id });
-    }
-}
-
-function commentReply(comment) {
-    selectComment.value = comment;
-}
-
-function commentEdit(comment) {
-    editComment.value = comment;
-    console.log("ed", editComment.value);
-    commentText.value = comment.comment;
-}
-
-function commentDelete(comment) {
-    deleteComment.value = comment;
-    emit("deleteComment", {
-        commentId: deleteComment.value.id,
-        postId: props.post.id,
-    });
-}
 </script>
 
 <template>
@@ -116,7 +61,7 @@ function commentDelete(comment) {
     >   
         <!-- Post Header -->
         <div class="flex gap-3 items-center justify-between">
-            <div>
+            <Link class="flex gap-3" :href="`/profiles/${post.user_id}`">
                 <img
                     :src="post?.user?.profile?.pic"
                     alt=""
@@ -130,7 +75,7 @@ function commentDelete(comment) {
                         new Date(post.updated_at).toDateString()
                     }}</span>
                 </div>
-            </div>
+            </Link>
             <div v-if="owner(post?.user)" class="flex gap-2 shrink-0">
                 <button
                     class="hover:text-green-300"
@@ -177,14 +122,13 @@ function commentDelete(comment) {
                     :class="{ 'fill-red-600': post?.is_Like }"
                 /><span>{{ post?.likes_count ?? "0" }}</span>
             </button>
-            <button class="cursor-pointer" @click="commentPost">
+            <button class="cursor-pointer" @click="showComment = !showComment">
                 <MessageCircle :size="18" class="inline me-1" />
                 <span>{{ post?.comments_count ?? "0" }}</span>
             </button>
         </div>
 
-        <!-- Comment and reply -->
-        <div v-if="showComment">
+        <!-- <div v-if="showComment">
             <div v-if="post?.comments?.length" class="space-y-2">
                 <div
                     v-for="comment in post?.comments"
@@ -277,39 +221,9 @@ function commentDelete(comment) {
                     </div>
                 </div>
             </div>
-            <div
-                v-if="selectComment"
-                class="flex items-center justify-between bg-purple-50 rounded-2xl p-3 mt-3 shadow-sm"
-            >
-                <div class="text-sm text-gray-600">
-                    <p>
-                        Reply to:
-                        <span class="font-bold">{{
-                            selectComment?.user?.name
-                        }}</span>
-                    </p>
-                    <p class="text-wrap">{{ selectComment?.comment }}</p>
-                </div>
-                <div>
-                    <button @click="selectComment = null">
-                        <X :size="16" />
-                    </button>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 mt-3">
-                <input
-                    type="text"
-                    v-model="commentText"
-                    placeholder="Write a comment?"
-                    class="w-full border border-gray-100 shadow px-3 py-2 rounded-4xl focus:outline-none text-sm text-gray-500"
-                />
-
-                <Send
-                    :size="16"
-                    class="cursor-pointer"
-                    @click="saveComment(post)"
-                />
-            </div>
-        </div>
+            
+            
+        </div> -->
+        <CommentCard v-show="showComment"  :comments="post?.comments" :post-id="post.id" @comment-created="emit('commentCreated',post?.id)" />
     </div>
 </template>

@@ -22,49 +22,23 @@ const activeLink = computed(() => page.url);
 <template>
     <div>
         <div class="flex flex-col gap-3">
-            <div class="rounded-2xl shadow-sm border border-gray-200 pb-5">
-                <div class="w-full rounded-2xl relative h-40 bg-purple-100">
-                    <img
-                        :src="user?.profile?.pic"
-                        alt="img"
-                        class="absolute left-10 -bottom-15 block w-30 h-30 border rounded-full object-cover"
-                    />
-                </div>
-                <div class="flex justify-end items-center gap-2">
-                    <button
-                        class="cursor-pointer p-3 rounded-2xl hover:bg-[#EDE9FE]"
-                    >
-                        <MessageCircleCheckIcon
-                            :size="20"
-                            :stroke-width="2"
-                            class="inline me-1"
-                        />
-                        <span class="hidden md:inline">Message</span>
-                    </button>
-                    <button
-                        class="cursor-pointer p-3 rounded-2xl hover:bg-[#EDE9FE]"
-                    >
-                        <UserPlus
-                            :size="20"
-                            :stroke-width="2"
-                            class="inline me-1"
-                        />
-                        <span class="hidden md:inline">Follow</span>
-                    </button>
-                </div>
-                <div class="px-10 mt-5">
-                    <h3>{{ user?.profile?.name }}</h3>
-                    <!-- <p>Title</p> -->
-                    <span class="inline">{{
-                        user?.profile?.location ?? "-"
-                    }}</span>
-                    |
-                    <a
-                        class="inline font-bold"
-                        :href="user?.profile?.website"
-                        >{{ user?.profile?.website ?? "-" }}</a
-                    >
-                </div>
+            <div class="w-full rounded-2xl relative h-40 bg-purple-100">
+                <img
+                    :src="user?.profile?.pic"
+                    alt="Profile"
+                    class="absolute left-10 -bottom-15 block w-30 h-30 border rounded-full object-cover"
+                />
+            </div>
+
+            <div class="px-10 pt-16 pb-3">
+                <h3 class="font-bold">{{ user?.profile?.name }}</h3>
+
+                <span>{{ user?.profile?.location ?? "-" }}</span>
+                |
+
+                <a class="font-bold" :href="user?.profile?.website">
+                    {{ user?.profile?.website ?? "-" }}
+                </a>
             </div>
             <div
                 class="flex justify-around rounded-2xl p-2 shadow-sm border border-gray-200"

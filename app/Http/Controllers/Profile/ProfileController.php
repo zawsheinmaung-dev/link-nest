@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Profile;
 
-use app\Helpers\CloudinaryHelpers;
+use App\Helpers\CloudinaryHelpers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Profile\ProfileRequest;
 use App\Models\Profile;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
@@ -15,6 +16,12 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
         return Inertia::render('Profile/Home', ['user' => $user->load('profile')]);
+    }
+
+    public function show($id)
+    {
+        $user = User::with('profile','profile.skills','profile.experiences','profile.educations','profile.projects')->findOrFail($id);
+        return Inertia('Profile/Show',['user'=>$user]);
     }
 
     public function update(ProfileRequest $request)
@@ -47,6 +54,5 @@ class ProfileController extends Controller
         } catch (\Throwable $th) {
             return response()->json(['success'=>false,'errors'=>$th->getMessage()]);
         }
-       
     }
 }

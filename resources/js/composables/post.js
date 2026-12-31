@@ -42,10 +42,36 @@ export default function usePosts(posts) {
         }
     }
 
+    async function likePost(postId) {
+        const res=await PostService.likePost(postId)
+        if(res.data.success)
+        {
+            const post=postList.value.find(pos=>pos.id ===postId)
+            if (post) {
+                post.is_Like = true;
+                post.likes_count ++;
+            }
+        }
+    }
+
+    async function unlikePost(postId) {
+        const res=await PostService.unlikePost(postId)
+        if(res.data.success)
+        {
+            const post=postList.value.find(pos=>pos.id ===postId)
+            if (post) {
+                post.is_Like = false;
+                post.likes_count --;
+            }
+        }
+    }
+
     return {
         postList,
         storePost,
         updatePost,
-        deletePost
+        deletePost,
+        likePost,
+        unlikePost
     };
 }

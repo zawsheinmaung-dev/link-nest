@@ -8,13 +8,18 @@ const PostService={
     update(id,post){
         return axios.put(`posts/${id}`,post)
     },
-
     delete(id)
     {
-        console.log(id);
-        
         return axios.delete(`posts/${id}`)
-    }
+    },
+    likePost(postId)
+    {
+        return axios.post(`post/${postId}/like`)
+    },
+    unlikePost(postId)
+    {
+        return axios.delete(`post/${postId}/unlike`)
+    },
 }
 
 export default PostService

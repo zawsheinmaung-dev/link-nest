@@ -22,10 +22,10 @@ watch(
     () => props.profile,
     (newProfile) => {
         if (!newProfile) return;
-        homeForm.name = newProfile.name;
-        homeForm.location = newProfile.location;
-        homeForm.website = newProfile.website;
-        homeForm.bio = newProfile.bio;
+        homeForm.name = newProfile.name ?? "";
+        homeForm.location = newProfile.location ?? "";
+        homeForm.website = newProfile.website ?? "";
+        homeForm.bio = newProfile.bio ?? "";
     },
     { immediate: true, deep: true },
 );
@@ -36,7 +36,7 @@ function saveForm() {
 </script>
 <template>
     <div class="w-full space-y-4">
-        <h3 class="text-xl font-bold ">Edit</h3>
+        <h3 class="text-xl font-bold ">Edit</h3> {{ profile.bio }}
         <label class="flex flex-col items-center cursor-pointer gap-2">
             <div class="m-auto w-20 h-20 rounded-full border overflow-hidden">
                 <img class="inline h-full w-full" :src="profile?.pic"/>
