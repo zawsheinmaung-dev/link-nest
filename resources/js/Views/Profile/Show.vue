@@ -7,6 +7,7 @@ import {
     MessageCircleCheckIcon,
     NotebookText,
     Presentation,
+    UserMinus,
     UserPlus,
 } from "lucide-vue-next";
 import { computed, ref } from "vue";
@@ -17,16 +18,28 @@ import SkillComponent from "./Skill.vue";
 import ExperienceComponent from "./Experience.vue";
 import EducationComponent from "./Education.vue";
 import ProjectComponent from "./Project.vue";
+import FollowingState from "../../composables/FollowingState";
 
 defineOptions({
     name: "ProfileIndex",
     layout: Mainlayout,
 });
 
-const page = usePage();
-const user = computed(() => page.props.user);
+const props = defineProps({
+    user: Object,
+});
 const { owner } = isOwner();
 const activeLink = ref("home");
+const followState = FollowingState(props.user.is_follow);
+const isFollow = followState.isFollowing;
+
+function follow(targetId) {
+    if (!isFollow) {
+        followState.follow(targetId);
+    }else{
+        followState.unFollow(targetId)
+    }
+}
 </script>
 <template>
     <div>
@@ -39,6 +52,7 @@ const activeLink = ref("home");
                         class="absolute left-10 -bottom-15 block w-30 h-30 border rounded-full object-cover"
                     />
                 </div>
+
                 <div
                     class="flex justify-end items-center gap-2"
                     :class="{ invisible: owner(user) }"
@@ -54,14 +68,26 @@ const activeLink = ref("home");
                         <span class="hidden md:inline">Message</span>
                     </button>
                     <button
+                        @click="follow(user.id)"
                         class="cursor-pointer p-3 rounded-2xl hover:bg-[#EDE9FE]"
                     >
-                        <UserPlus
-                            :size="20"
-                            :stroke-width="2"
-                            class="inline me-1"
-                        />
-                        <span class="hidden md:inline">Follow</span>
+                        <div v-if="isFollow">
+                            <UserMinus
+                                :size="20"
+                                :stroke-width="2"
+                                class="inline me-1"
+                            />
+                            <span class="hidden md:inline">Unfollow</span>
+                        </div>
+
+                        <div v-else>
+                            <UserPlus
+                                :size="20"
+                                :stroke-width="2"
+                                class="inline me-1"
+                            />
+                            <span class="hidden md:inline">Follow</span>
+                        </div>
                     </button>
                 </div>
                 <div class="px-10 mt-5">
@@ -126,8 +152,16 @@ const activeLink = ref("home");
                 </button>
             </div>
             <div class="shadow-sm border border-gray-200 rounded-2xl">
-                <HomeComponent v-if="activeLink === 'home'" :user="user" :is-owner="owner(user)"/>
-                <SkillComponent v-if="activeLink === 'skills'" :user="user" :is-owner="owner(user)"/>
+                <HomeComponent
+                    v-if="activeLink === 'home'"
+                    :user="user"
+                    :is-owner="owner(user)"
+                />
+                <SkillComponent
+                    v-if="activeLink === 'skills'"
+                    :user="user"
+                    :is-owner="owner(user)"
+                />
                 <ExperienceComponent
                     v-if="activeLink === 'experiences'"
                     :user="user"
@@ -140,7 +174,8 @@ const activeLink = ref("home");
                 />
                 <ProjectComponent
                     v-if="activeLink === 'projects'"
-                    :user="user" :is-owner="owner(user)"
+                    :user="user"
+                    :is-owner="owner(user)"
                 />
             </div>
         </div>

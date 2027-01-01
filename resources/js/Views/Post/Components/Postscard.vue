@@ -10,7 +10,7 @@ import {
     Trash2,
     X,
 } from "lucide-vue-next";
-import { ref, watch } from "vue";
+import { ref } from "vue";
 import { isOwner } from "../../../composables/ownerCheck";
 import CommentCard from "./Comment/CommentCard.vue";
 
@@ -46,6 +46,7 @@ function editPost(post) {
 function deletePost(post) {
     emit("deletePost", post.id);
 }
+
 </script>
 
 <template>
@@ -87,7 +88,7 @@ function deletePost(post) {
                 alt="Post image"
                 class="w-full aspect-video object-cover rounded-xl"
             />
-            <Link v-if="!isShow" :href="`posts/${post.id}`">
+            <Link v-if="!isShow" :href="`/posts/${post.id}`">
                 <h5 class="font-bold text-lg text-gray-800">
                     {{ post.title }}
                 </h5>

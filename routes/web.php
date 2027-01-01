@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\CommentlikeController;
+use App\Http\Controllers\FollowingController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\Profile\EducationController;
@@ -39,4 +40,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('comment/{comment}/delete',[CommentController::class,'commentDelete']);
     Route::post('comment/{comment}/like',[CommentlikeController::class,'commentLike']);
     Route::delete('comment/{comment}/unlike',[CommentlikeController::class,'unlikeComment']);
+    Route::post('user/{user}/follow',[FollowingController::class,'follow']);
+    Route::post('user/{user}/unfollow',[FollowingController::class,'unfollow']);
 });

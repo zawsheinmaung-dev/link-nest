@@ -19,7 +19,9 @@ class ProfileController extends Controller
 
     public function show($id)
     {
-        $user = User::with('profile','profile.skills','profile.experiences','profile.educations','profile.projects')->findOrFail($id);
+        $user = User::with('profile','profile.skills','profile.experiences','profile.educations','profile.projects')->withExists(['followers as is_follow'=>function($qu){
+            $qu->where('follower_id',Auth::id());
+        }])->findOrFail($id);
         return Inertia('Profile/Show',['user'=>$user]);
     }
 
