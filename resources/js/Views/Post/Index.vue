@@ -88,7 +88,7 @@ function increaseCommentCount(postId) {
 }
 </script>
 <template>
-    <div class="space-y-4">
+    <div class="space-y-4 w-full max-w-3xl">
         <div class="border border-gray-200 p-3 rounded-2xl shadow-sm">
             <div class="flex items-center gap-3">
                 <img

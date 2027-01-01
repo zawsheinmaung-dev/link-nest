@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Illuminate\Support\Str;
-use PhpParser\Node\Expr\FuncCall;
 
 class PostController extends Controller
 {
@@ -18,15 +17,15 @@ class PostController extends Controller
         $posts = Post::with(['user.profile', 'comments' => function ($qu) {
             $qu->whereNull('parent_id')->with('user.profile', 'replies.user.profile')->withExists(['commentlike as is_like' => function ($qu) {
                 $qu->where('user_id', Auth::id());
-            }]);
+            }])->latest();
         }])->withExists(['likes as is_Like' => function ($qu) {
             $qu->where('user_id', Auth::id());
         }])->withCount(['likes', 'comments'])->latest()->paginate(10);
-        if(request()->ajax())
+        if(request()->header( "X-Load-More"))
             {
                 return response()->json($posts);
             }
-        return Inertia::render('Post/Index', ['user' => $user->load('profile'), 'posts' => $posts]);
+        return Inertia::render('Post/Index', ['user' => $user?->load('profile'), 'posts' => $posts]);
     }
 
     public function store(Request $request)
@@ -57,6 +56,27 @@ class PostController extends Controller
         } catch (\Throwable $th) {
             return response()->json(['success' => false, 'message' => 'Some Error in uploading Image']);
         }
+    }
+
+    public function show(Post $post)
+    {
+        // load post's user prfile and comment, comment reply and like comment
+        $post->load(['user.profile','comments'=>function($qu){
+            $qu->whereNull('parent_id')->with('user.profile','replies.user.profile')
+            ->withExists(['commentlike as is_like'=>function($qu){
+                $qu->where('user_id', Auth::id());
+            }])->latest();
+        }]);
+
+        // Login user is like or not
+        $post->loadExists(['likes as is_Like'=>function($qu){
+            $qu->where('user_id', Auth::id());
+        }]);
+
+        // count of post's like and comment
+        $post->loadCount('likes','comments');
+        
+        return Inertia::render('Post/Show',['post'=>$post]);
     }
 
     public function update(Post $post, Request $request)

@@ -1,5 +1,5 @@
 <script setup>
-import { Link, router } from "@inertiajs/vue3";
+import { Link, router, usePage } from "@inertiajs/vue3";
 import {
     History,
     Home,
@@ -22,7 +22,6 @@ defineProps({
     showSideBar: { type: Boolean, default: false },
 });
 const emit = defineEmits(["sideBar"]);
-
 function logout() {
     router.post("/logout");
 }

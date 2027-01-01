@@ -1,6 +1,10 @@
 <script setup>
+import Mainlayout from '../Layouts/Mainlayout.vue';
+import Postscard from './Components/Postscard.vue';
+
 defineOptions({
-    name:'PostShow'
+    name:'PostShow',
+    layout:Mainlayout
 })
 
 const props=defineProps({
@@ -10,6 +14,6 @@ const props=defineProps({
 
 <template>
     <div>
-        show
+        <Postscard :post="post" :is-show="true"/>
     </div>
 </template>

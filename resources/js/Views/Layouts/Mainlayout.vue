@@ -7,14 +7,16 @@ import { Menu } from "lucide-vue-next";
 defineOptions({
     name: "MainLayout",
 });
+
 const showMenu = ref(false);
 </script>
 
 <template>
     <header class="md:hidden border-b p-3 relative inset-0 z-30">
         <button @click="showMenu = !showMenu" class="flex items-center gap-3">
-            <Menu /> <span>LinkNet</span>
+            <Menu /> 
         </button>
+        <span>LinkNet</span>
     </header>
     <div class="flex gap-2 min-h-screen">
       

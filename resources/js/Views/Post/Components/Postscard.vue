@@ -20,14 +20,13 @@ defineOptions({
 
 const props = defineProps({
     post: Object,
+    isShow: {
+        type:Boolean,
+        default:false
+    },
 });
 
-const emit = defineEmits([
-    "like",
-    "unlike",
-    "editPost",
-    "deletePost",
-]);
+const emit = defineEmits(["like", "unlike", "editPost", "deletePost"]);
 const showComment = ref(false);
 
 const { owner } = isOwner();
@@ -40,24 +39,19 @@ function likePost(post) {
     }
 }
 
-function editPost(post)
-{
-    emit('editPost',post);
+function editPost(post) {
+    emit("editPost", post);
 }
 
-
-function deletePost(post)
-{
-    emit('deletePost',post.id)
+function deletePost(post) {
+    emit("deletePost", post.id);
 }
-
-
 </script>
 
 <template>
     <div
         class="rounded-2xl shadow border border-gray-100 hover:shadow-md transition-shadow p-4 space-y-3"
-    >   
+    >
         <!-- Post Header -->
         <div class="flex gap-3 items-center justify-between">
             <Link class="flex gap-3" :href="`/profiles/${post.user_id}`">
@@ -76,16 +70,10 @@ function deletePost(post)
                 </div>
             </Link>
             <div v-if="owner(post?.user)" class="flex gap-2 shrink-0">
-                <button
-                    class="hover:text-green-300"
-                    @click="editPost(post)"
-                >
+                <button class="hover:text-green-300" @click="editPost(post)">
                     <Edit2 :size="16" />
                 </button>
-                <button
-                    @click="deletePost(post)"
-                    class="hover:text-red-600"
-                >
+                <button @click="deletePost(post)" class="hover:text-red-600">
                     <Trash2 :size="16" />
                 </button>
             </div>
@@ -99,9 +87,16 @@ function deletePost(post)
                 alt="Post image"
                 class="w-full aspect-video object-cover rounded-xl"
             />
-            <h5 class="font-bold text-lg text-gray-800">
-                {{ post.title }}
-            </h5>
+            <Link v-if="!isShow" :href="`posts/${post.id}`">
+                <h5 class="font-bold text-lg text-gray-800">
+                    {{ post.title }}
+                </h5>
+            </Link>
+            <Link v-else>
+                <h5 class="font-bold text-lg text-gray-800">
+                    {{ post.title }}
+                </h5>
+            </Link>
 
             <p class="text-sm text-gray-600 whitespace-pre-line">
                 {{ post.description }}
@@ -223,6 +218,11 @@ function deletePost(post)
             
             
         </div> -->
-        <CommentCard v-show="showComment"  :comments="post?.comments" :post-id="post.id" @comment-created="emit('commentCreated',post?.id)" />
+        <CommentCard
+            v-show="showComment"
+            :comments="post?.comments"
+            :post-id="post.id"
+            @comment-created="emit('commentCreated', post?.id)"
+        />
     </div>
 </template>

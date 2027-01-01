@@ -19,19 +19,18 @@ Route::get('/auth/google/redirect', [AuthController::class, 'redirect'])
     ->name('google.redirect');
 Route::get('/auth/google/callback', [AuthController::class, 'callback'])->name('google.callback');
 Route::post('/login/check', [AuthController::class, 'authcheck'])->name('login.check');
-
+ Route::resource('posts', PostController::class)->only('index');
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return Inertia::render('About/Index');
     });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('profiles', ProfileController::class);
-    // Route::put('profiles', [ProfileController::class,'update']);
     Route::resource('skills', SkillController::class)->only(['index', 'store', 'destroy','show']);
     Route::resource('experiences',ExperienceController::class);
     Route::resource('educations',EducationController::class);
     Route::resource('projects',ProjectController::class);
-    Route::resource('posts',PostController::class);
+    Route::resource('posts',PostController::class)->except('index');
     Route::post('post/{post}/like',[LikeController::class,'like']);
     Route::delete('post/{post}/unlike',[LikeController::class,'unlike']);
     Route::post('post/{post}/comment',[CommentController::class,'comment']);
